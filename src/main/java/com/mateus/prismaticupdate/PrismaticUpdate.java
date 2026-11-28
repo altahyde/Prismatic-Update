@@ -86,7 +86,9 @@ public class PrismaticUpdate {
     // is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and
     // pass them in automatically.
-    public PrismaticUpdate(IEventBus modEventBus, ModContainer modContainer) { ModItems.register(modEventBus);
+    public PrismaticUpdate(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
