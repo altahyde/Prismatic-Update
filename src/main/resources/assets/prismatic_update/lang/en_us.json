@@ -2,5 +2,7 @@
   "item.prismatic_update.prismatic_shard": "Prismatic Shard",
   "item.prismatic_update.raw_prismatic": "Raw Prismatic",
   "item.prismatic_update.prismatic_ingot": "Prismatic Ingot",
-  "block.prismatic_update.prismatic_ore": "Prismatic Ore"
+  "block.prismatic_update.prismatic_ore": "Prismatic Ore",
+  "enchantment.prismatic_update.prismatic_attunement": "Prismatic Attunement",
+  "message.prismatic_update.need_attunement": "Your pickaxe is not attuned to Prismatic Ore"
 }

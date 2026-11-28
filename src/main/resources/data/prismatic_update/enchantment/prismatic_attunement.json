@@ -1,0 +1,11 @@
+{
+  "description": { "translate": "enchantment.prismatic_update.prismatic_attunement" },
+  "supported_items": "minecraft:netherite_pickaxe",
+  "primary_items": "minecraft:netherite_pickaxe",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": { "base": 30, "per_level_above_first": 0 },
+  "max_cost": { "base": 60, "per_level_above_first": 0 },
+  "anvil_cost": 8,
+  "slots": [ "mainhand" ]
+}

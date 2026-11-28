@@ -2,5 +2,7 @@
   "item.prismatic_update.prismatic_shard": "Fragmento Prismático",
   "item.prismatic_update.raw_prismatic": "Prismático Bruto",
   "item.prismatic_update.prismatic_ingot": "Lingote Prismático",
-  "block.prismatic_update.prismatic_ore": "Minério Prismático"
+  "block.prismatic_update.prismatic_ore": "Minério Prismático",
+  "enchantment.prismatic_update.prismatic_attunement": "Sintonia Prismática",
+  "message.prismatic_update.need_attunement": "Sua picareta não está sintonizada com o Minério Prismático"
 }
