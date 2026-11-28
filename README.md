@@ -1,6 +1,6 @@
-# Prismatic Update
+# Prismatic Update Mod
 
-Mod de Minecraft (Java 1.21.1, NeoForge) que adiciona o **material prismático**:
+Mod de Minecraft (Java 1.21.1, NeoForge) que até então adiciona o **material prismático**:
 minério raro nos picos das montanhas, ferramentas, armadura e um peitoral
 com chip solar que permite voar.
 
@@ -9,6 +9,7 @@ com chip solar que permite voar.
 - Encantamento "Sintonia Prismática", necessário para minerá-lo
 - Ferramentas e armadura prismáticas
 - Chip de voo com bateria solar (em desenvolvimento)
+- e mais
 
 ## Requisitos
 - Minecraft 1.21.1
