@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": { "item": "prismatic_update:raw_prismatic" },
+  "result": { "id": "prismatic_update:prismatic_ingot" }
+}

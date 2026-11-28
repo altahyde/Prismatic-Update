@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 2.0,
+  "ingredient": { "item": "prismatic_update:raw_prismatic" },
+  "result": { "id": "prismatic_update:prismatic_ingot" }
+}
