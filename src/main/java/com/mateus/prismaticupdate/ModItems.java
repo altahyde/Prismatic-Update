@@ -1,8 +1,14 @@
 package com.mateus.prismaticupdate;
 
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -13,6 +19,7 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems("prismatic_update");
 
+    // Materiais
     public static final DeferredItem<Item> PRISMATIC_SHARD =
             ITEMS.registerSimpleItem("prismatic_shard");
     public static final DeferredItem<Item> RAW_PRISMATIC =
@@ -20,9 +27,51 @@ public class ModItems {
     public static final DeferredItem<Item> PRISMATIC_INGOT =
             ITEMS.registerSimpleItem("prismatic_ingot");
 
-    // O bloco do minério também precisa de um item para aparecer no inventário
+    // Item do bloco do minério
     public static final DeferredItem<BlockItem> PRISMATIC_ORE_ITEM =
             ITEMS.registerSimpleBlockItem("prismatic_ore", ModBlocks.PRISMATIC_ORE);
+
+    // Ferramentas (resistentes a fogo, como a netherite)
+    public static final DeferredItem<SwordItem> PRISMATIC_SWORD = ITEMS.register("prismatic_sword",
+            () -> new SwordItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                    .attributes(SwordItem.createAttributes(ModTiers.PRISMATIC, 3, -2.4F))));
+
+    public static final DeferredItem<PickaxeItem> PRISMATIC_PICKAXE = ITEMS.register("prismatic_pickaxe",
+            () -> new PickaxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                    .attributes(PickaxeItem.createAttributes(ModTiers.PRISMATIC, 1.0F, -2.8F))));
+
+    public static final DeferredItem<AxeItem> PRISMATIC_AXE = ITEMS.register("prismatic_axe",
+            () -> new AxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                    .attributes(AxeItem.createAttributes(ModTiers.PRISMATIC, 5.0F, -3.0F))));
+
+    public static final DeferredItem<ShovelItem> PRISMATIC_SHOVEL = ITEMS.register("prismatic_shovel",
+            () -> new ShovelItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                    .attributes(ShovelItem.createAttributes(ModTiers.PRISMATIC, 1.5F, -3.0F))));
+
+    public static final DeferredItem<HoeItem> PRISMATIC_HOE = ITEMS.register("prismatic_hoe",
+            () -> new HoeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                    .attributes(HoeItem.createAttributes(ModTiers.PRISMATIC, -4.0F, 0.0F))));
+
+    // Armadura (durabilidade = fator 45 vezes o valor base de cada peça)
+    public static final DeferredItem<ArmorItem> PRISMATIC_HELMET = ITEMS.register("prismatic_helmet",
+            () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.HELMET,
+                    new Item.Properties().fireResistant()
+                            .durability(ArmorItem.Type.HELMET.getDurability(45))));
+
+    public static final DeferredItem<ArmorItem> PRISMATIC_CHESTPLATE = ITEMS.register("prismatic_chestplate",
+            () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().fireResistant()
+                            .durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
+
+    public static final DeferredItem<ArmorItem> PRISMATIC_LEGGINGS = ITEMS.register("prismatic_leggings",
+            () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().fireResistant()
+                            .durability(ArmorItem.Type.LEGGINGS.getDurability(45))));
+
+    public static final DeferredItem<ArmorItem> PRISMATIC_BOOTS = ITEMS.register("prismatic_boots",
+            () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.BOOTS,
+                    new Item.Properties().fireResistant()
+                            .durability(ArmorItem.Type.BOOTS.getDurability(45))));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
@@ -37,6 +86,20 @@ public class ModItems {
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(PRISMATIC_ORE_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(PRISMATIC_SWORD);
+            event.accept(PRISMATIC_AXE);
+            event.accept(PRISMATIC_HELMET);
+            event.accept(PRISMATIC_CHESTPLATE);
+            event.accept(PRISMATIC_LEGGINGS);
+            event.accept(PRISMATIC_BOOTS);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(PRISMATIC_PICKAXE);
+            event.accept(PRISMATIC_AXE);
+            event.accept(PRISMATIC_SHOVEL);
+            event.accept(PRISMATIC_HOE);
         }
     }
 }

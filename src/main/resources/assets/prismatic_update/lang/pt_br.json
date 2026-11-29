@@ -4,5 +4,14 @@
   "item.prismatic_update.prismatic_ingot": "Lingote Prismático",
   "block.prismatic_update.prismatic_ore": "Minério Prismático",
   "enchantment.prismatic_update.prismatic_attunement": "Sintonia Prismática",
-  "message.prismatic_update.need_attunement": "Sua picareta não está sintonizada com o Minério Prismático"
+  "message.prismatic_update.need_attunement": "Sua picareta não está sintonizada com o Minério Prismático",
+  "item.prismatic_update.prismatic_sword": "Espada Prismática",
+  "item.prismatic_update.prismatic_pickaxe": "Picareta Prismática",
+  "item.prismatic_update.prismatic_axe": "Machado Prismático",
+  "item.prismatic_update.prismatic_shovel": "Pá Prismática",
+  "item.prismatic_update.prismatic_hoe": "Enxada Prismática",
+  "item.prismatic_update.prismatic_helmet": "Capacete Prismático",
+  "item.prismatic_update.prismatic_chestplate": "Peitoral Prismático",
+  "item.prismatic_update.prismatic_leggings": "Calça Prismática",
+  "item.prismatic_update.prismatic_boots": "Botas Prismáticas"
 }

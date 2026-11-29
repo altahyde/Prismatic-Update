@@ -40,9 +40,16 @@ public class OreMiningRules {
         }
     }
 
-    // Só pode minerar com picareta de netherite que tenha a Sintonia Prismática
+        // Pode minerar com a picareta prismática, ou com picareta de netherite sintonizada
     private static boolean canMinePrismaticOre(Player player) {
         ItemStack tool = player.getMainHandItem();
+
+        // A picareta prismática sempre pode minerar o minério
+        if (tool.is(ModItems.PRISMATIC_PICKAXE.get())) {
+            return true;
+        }
+
+        // A de netherite só pode se tiver a Sintonia Prismática
         if (!tool.is(Items.NETHERITE_PICKAXE)) {
             return false;
         }
@@ -52,4 +59,4 @@ public class OreMiningRules {
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, tool) > 0)
                 .orElse(false);
     }
-}
+    }

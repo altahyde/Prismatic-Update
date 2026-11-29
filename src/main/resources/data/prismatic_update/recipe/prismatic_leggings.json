@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": { "item": "prismatic_update:prismatic_ingot" }
+  },
+  "pattern": ["XXX", "X X", "X X"],
+  "result": { "id": "prismatic_update:prismatic_leggings" }
+}
