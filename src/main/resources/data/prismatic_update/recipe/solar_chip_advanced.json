@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "prismatic_update:prismatic_ingot" },
+    "B": { "item": "minecraft:redstone_block" },
+    "C": { "item": "prismatic_update:solar_chip_basic" }
+  },
+  "pattern": ["IBI", "BCB", "IBI"],
+  "result": { "id": "prismatic_update:solar_chip_advanced" }
+}

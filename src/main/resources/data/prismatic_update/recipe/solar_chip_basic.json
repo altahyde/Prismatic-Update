@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": { "item": "prismatic_update:prismatic_shard" },
+    "R": { "item": "minecraft:redstone" },
+    "D": { "item": "minecraft:daylight_detector" }
+  },
+  "pattern": ["SRS", "RDR", "SRS"],
+  "result": { "id": "prismatic_update:solar_chip_basic" }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "prismatic_update:prismatic_ingot" },
+    "N": { "item": "prismatic_update:prismatic_core" },
+    "D": { "item": "minecraft:diamond_block" },
+    "C": { "item": "prismatic_update:solar_chip_advanced" }
+  },
+  "pattern": ["INI", "DCD", "IDI"],
+  "result": { "id": "prismatic_update:solar_chip_ultimate" }
+}

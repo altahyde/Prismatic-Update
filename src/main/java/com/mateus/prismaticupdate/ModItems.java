@@ -26,6 +26,16 @@ public class ModItems {
             ITEMS.registerSimpleItem("raw_prismatic");
     public static final DeferredItem<Item> PRISMATIC_INGOT =
             ITEMS.registerSimpleItem("prismatic_ingot");
+    public static final DeferredItem<Item> PRISMATIC_CORE =
+            ITEMS.registerSimpleItem("prismatic_core");
+
+    // Chips solares
+    public static final DeferredItem<Item> SOLAR_CHIP_BASIC =
+            ITEMS.registerSimpleItem("solar_chip_basic");
+    public static final DeferredItem<Item> SOLAR_CHIP_ADVANCED =
+            ITEMS.registerSimpleItem("solar_chip_advanced");
+    public static final DeferredItem<Item> SOLAR_CHIP_ULTIMATE =
+            ITEMS.registerSimpleItem("solar_chip_ultimate");
 
     // Item do bloco do minério
     public static final DeferredItem<BlockItem> PRISMATIC_ORE_ITEM =
@@ -73,6 +83,25 @@ public class ModItems {
                     new Item.Properties().fireResistant()
                             .durability(ArmorItem.Type.BOOTS.getDurability(45))));
 
+    // Peitorais solares (o último número é o nível: 1 básico, 2 avançado, 3 ultimate)
+    public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_BASIC =
+            ITEMS.register("solar_chestplate_basic",
+                    () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                            new Item.Properties().fireResistant()
+                                    .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)), 1));
+
+    public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ADVANCED =
+            ITEMS.register("solar_chestplate_advanced",
+                    () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                            new Item.Properties().fireResistant()
+                                    .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)), 2));
+
+    public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ULTIMATE =
+            ITEMS.register("solar_chestplate_ultimate",
+                    () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                            new Item.Properties().fireResistant()
+                                    .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)), 3));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
         eventBus.addListener(ModItems::addToCreativeTabs);
@@ -83,6 +112,10 @@ public class ModItems {
             event.accept(PRISMATIC_SHARD);
             event.accept(RAW_PRISMATIC);
             event.accept(PRISMATIC_INGOT);
+            event.accept(PRISMATIC_CORE);
+            event.accept(SOLAR_CHIP_BASIC);
+            event.accept(SOLAR_CHIP_ADVANCED);
+            event.accept(SOLAR_CHIP_ULTIMATE);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(PRISMATIC_ORE_ITEM);
@@ -94,6 +127,9 @@ public class ModItems {
             event.accept(PRISMATIC_CHESTPLATE);
             event.accept(PRISMATIC_LEGGINGS);
             event.accept(PRISMATIC_BOOTS);
+            event.accept(SOLAR_CHESTPLATE_BASIC);
+            event.accept(SOLAR_CHESTPLATE_ADVANCED);
+            event.accept(SOLAR_CHESTPLATE_ULTIMATE);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(PRISMATIC_PICKAXE);

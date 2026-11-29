@@ -1,3 +1,11 @@
 {
-  "values": [ "prismatic_update:prismatic_helmet", "prismatic_update:prismatic_chestplate", "prismatic_update:prismatic_leggings", "prismatic_update:prismatic_boots" ]
+  "values": [
+    "prismatic_update:prismatic_helmet",
+    "prismatic_update:prismatic_chestplate",
+    "prismatic_update:prismatic_leggings",
+    "prismatic_update:prismatic_boots",
+    "prismatic_update:solar_chestplate_basic",
+    "prismatic_update:solar_chestplate_advanced",
+    "prismatic_update:solar_chestplate_ultimate"
+  ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": { "item": "prismatic_update:solar_chip_ultimate" },
+  "base": { "item": "prismatic_update:solar_chestplate_basic" },
+  "addition": { "item": "prismatic_update:prismatic_ingot" },
+  "result": { "id": "prismatic_update:solar_chestplate_ultimate" }
+}

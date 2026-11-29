@@ -13,5 +13,14 @@
   "item.prismatic_update.prismatic_helmet": "Prismatic Helmet",
   "item.prismatic_update.prismatic_chestplate": "Prismatic Chestplate",
   "item.prismatic_update.prismatic_leggings": "Prismatic Leggings",
-  "item.prismatic_update.prismatic_boots": "Prismatic Boots"
+  "item.prismatic_update.prismatic_boots": "Prismatic Boots",
+  "item.prismatic_update.prismatic_core": "Prismatic Core",
+  "item.prismatic_update.solar_chip_basic": "Solar Chip (Basic)",
+  "item.prismatic_update.solar_chip_advanced": "Solar Chip (Advanced)",
+  "item.prismatic_update.solar_chip_ultimate": "Solar Chip (Ultimate)",
+  "item.prismatic_update.solar_chestplate_basic": "Prismatic Solar Chestplate (Basic)",
+  "item.prismatic_update.solar_chestplate_advanced": "Prismatic Solar Chestplate (Advanced)",
+  "item.prismatic_update.solar_chestplate_ultimate": "Prismatic Solar Chestplate (Ultimate)",
+  "tooltip.prismatic_update.energy": "Energy: %s / %s kFE",
+  "tooltip.prismatic_update.flight_time": "Continuous flight: %s s"
 }

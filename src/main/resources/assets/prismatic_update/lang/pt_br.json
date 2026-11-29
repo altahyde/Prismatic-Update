@@ -13,5 +13,14 @@
   "item.prismatic_update.prismatic_helmet": "Capacete Prismático",
   "item.prismatic_update.prismatic_chestplate": "Peitoral Prismático",
   "item.prismatic_update.prismatic_leggings": "Calça Prismática",
-  "item.prismatic_update.prismatic_boots": "Botas Prismáticas"
+  "item.prismatic_update.prismatic_boots": "Botas Prismáticas",
+  "item.prismatic_update.prismatic_core": "Núcleo Prismático",
+  "item.prismatic_update.solar_chip_basic": "Chip Solar (Básico)",
+  "item.prismatic_update.solar_chip_advanced": "Chip Solar (Avançado)",
+  "item.prismatic_update.solar_chip_ultimate": "Chip Solar (Ultimate)",
+  "item.prismatic_update.solar_chestplate_basic": "Peitoral Prismático Solar (Básico)",
+  "item.prismatic_update.solar_chestplate_advanced": "Peitoral Prismático Solar (Avançado)",
+  "item.prismatic_update.solar_chestplate_ultimate": "Peitoral Prismático Solar (Ultimate)",
+  "tooltip.prismatic_update.energy": "Energia: %s / %s kFE",
+  "tooltip.prismatic_update.flight_time": "Voo contínuo: %s s"
 }
