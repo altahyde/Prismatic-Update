@@ -22,5 +22,7 @@
   "item.prismatic_update.solar_chestplate_advanced": "Prismatic Solar Chestplate (Advanced)",
   "item.prismatic_update.solar_chestplate_ultimate": "Prismatic Solar Chestplate (Ultimate)",
   "tooltip.prismatic_update.energy": "Energy: %s / %s kFE",
-  "tooltip.prismatic_update.flight_time": "Continuous flight: %s s"
+  "tooltip.prismatic_update.flight_time": "Continuous flight: %s s",
+  "message.prismatic_update.flight_status": "Flight: %s s | Battery: %s kFE",
+  "message.prismatic_update.flight_ended": "Flight ended!"
 }
