@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "working=false": { "model": "prismatic_update:block/prismatic_refractor" },
+    "working=true": { "model": "prismatic_update:block/prismatic_refractor_working" }
+  }
+}

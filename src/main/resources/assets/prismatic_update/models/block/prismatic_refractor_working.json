@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "prismatic_update:block/prismatic_refractor_top_working",
+    "bottom": "prismatic_update:block/prismatic_refractor_bottom",
+    "side": "prismatic_update:block/prismatic_refractor_side_working"
+  }
+}

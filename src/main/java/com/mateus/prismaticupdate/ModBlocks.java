@@ -23,6 +23,17 @@ public class ModBlocks {
                     // acende com luz 9 (igual à redstone) quando LIT = true
                     .lightLevel(state -> state.getValue(PrismaticOreBlock.LIT) ? 9 : 0));
 
+    public static final DeferredBlock<PrismaticRefractorBlock> PRISMATIC_REFRACTOR = BLOCKS.registerBlock(
+            "prismatic_refractor",
+            PrismaticRefractorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(3.5F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)
+                    // luz 10 enquanto está funcionando
+                    .lightLevel(state -> state.getValue(PrismaticRefractorBlock.WORKING) ? 10 : 0));
+
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }

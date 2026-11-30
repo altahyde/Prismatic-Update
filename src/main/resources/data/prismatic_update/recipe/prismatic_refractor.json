@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": { "item": "minecraft:glass" },
+    "I": { "item": "prismatic_update:prismatic_ingot" },
+    "D": { "item": "minecraft:daylight_detector" },
+    "S": { "item": "minecraft:smooth_stone" }
+  },
+  "pattern": ["GGG", "IDI", "SSS"],
+  "result": { "id": "prismatic_update:prismatic_refractor" }
+}

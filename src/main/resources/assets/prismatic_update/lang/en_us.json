@@ -24,5 +24,13 @@
   "tooltip.prismatic_update.energy": "Energy: %s / %s kFE",
   "tooltip.prismatic_update.flight_time": "Continuous flight: %s s",
   "message.prismatic_update.flight_status": "Flight: %s s | Battery: %s kFE",
-  "message.prismatic_update.flight_ended": "Flight ended!"
+  "message.prismatic_update.flight_ended": "Flight ended!",
+  "block.prismatic_update.prismatic_refractor": "Prismatic Refractor",
+  "message.prismatic_update.refractor.already_loaded": "Already loaded",
+  "message.prismatic_update.refractor.collected": "Collected %s Prismatic Shards",
+  "message.prismatic_update.refractor.working": "Refracting... %s%%",
+  "message.prismatic_update.refractor.waiting_sun": "Waiting for sunlight... %s%%",
+  "message.prismatic_update.refractor.needs_both": "Insert 1 Prismatic Ingot and 1 Amethyst Shard",
+  "message.prismatic_update.refractor.needs_ingot": "Insert 1 Prismatic Ingot",
+  "message.prismatic_update.refractor.needs_amethyst": "Insert 1 Amethyst Shard"
 }

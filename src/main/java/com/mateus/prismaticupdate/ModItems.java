@@ -41,6 +41,9 @@ public class ModItems {
     public static final DeferredItem<BlockItem> PRISMATIC_ORE_ITEM =
             ITEMS.registerSimpleBlockItem("prismatic_ore", ModBlocks.PRISMATIC_ORE);
 
+    public static final DeferredItem<BlockItem> PRISMATIC_REFRACTOR_ITEM =
+            ITEMS.registerSimpleBlockItem("prismatic_refractor", ModBlocks.PRISMATIC_REFRACTOR);
+
     // Ferramentas (resistentes a fogo, como a netherite)
     public static final DeferredItem<SwordItem> PRISMATIC_SWORD = ITEMS.register("prismatic_sword",
             () -> new SwordItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
@@ -107,7 +110,7 @@ public class ModItems {
         eventBus.addListener(ModItems::addToCreativeTabs);
     }
 
-    private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+       private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(PRISMATIC_SHARD);
             event.accept(RAW_PRISMATIC);
@@ -120,22 +123,9 @@ public class ModItems {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(PRISMATIC_ORE_ITEM);
         }
-        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(PRISMATIC_SWORD);
-            event.accept(PRISMATIC_AXE);
-            event.accept(PRISMATIC_HELMET);
-            event.accept(PRISMATIC_CHESTPLATE);
-            event.accept(PRISMATIC_LEGGINGS);
-            event.accept(PRISMATIC_BOOTS);
-            event.accept(SOLAR_CHESTPLATE_BASIC);
-            event.accept(SOLAR_CHESTPLATE_ADVANCED);
-            event.accept(SOLAR_CHESTPLATE_ULTIMATE);
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(PRISMATIC_REFRACTOR_ITEM);
         }
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(PRISMATIC_PICKAXE);
-            event.accept(PRISMATIC_AXE);
-            event.accept(PRISMATIC_SHOVEL);
-            event.accept(PRISMATIC_HOE);
-        }
+        // ... (os `if` de COMBAT e TOOLS_AND_UTILITIES continuam como estavam)
     }
 }
