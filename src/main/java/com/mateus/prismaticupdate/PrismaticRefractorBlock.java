@@ -2,17 +2,11 @@ package com.mateus.prismaticupdate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -58,39 +52,14 @@ public class PrismaticRefractorBlock extends Block implements EntityBlock {
                 lvl, pos, st, (PrismaticRefractorBlockEntity) blockEntity);
     }
 
-    // Clique com item na mão: lingote prismático ou fragmento de ametista
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof PrismaticRefractorBlockEntity refractor)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-
-        boolean isIngot = stack.is(ModItems.PRISMATIC_INGOT.get());
-        boolean isAmethyst = stack.is(Items.AMETHYST_SHARD);
-        if (!isIngot && !isAmethyst) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-
-        if (!level.isClientSide()) {
-            boolean inserted = isIngot ? refractor.insertIngot() : refractor.insertAmethyst();
-            if (inserted) {
-                stack.consume(1, player);
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
-            } else {
-                player.displayClientMessage(
-                        Component.translatable("message.prismatic_update.refractor.already_loaded"), true);
-            }
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    // Clique sem item útil: coleta os fragmentos ou mostra o estado
+    // Clique direito: abre a janela da máquina
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hit) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PrismaticRefractorBlockEntity refractor) {
-            refractor.interact(player);
+        if (!level.isClientSide()
+                && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof PrismaticRefractorBlockEntity refractor) {
+            serverPlayer.openMenu(refractor, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

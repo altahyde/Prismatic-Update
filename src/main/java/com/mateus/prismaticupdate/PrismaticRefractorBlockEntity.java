@@ -7,93 +7,105 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class PrismaticRefractorBlockEntity extends BlockEntity {
+public class PrismaticRefractorBlockEntity extends BlockEntity implements MenuProvider {
 
-    // 6000 ticks = 5 minutos de sol. Para testar rápido, troque temporariamente por 200
-    public static final int PROCESS_TICKS = 6000;
-    public static final int SHARDS_PER_BATCH = 2;
+    public static final int SLOT_INPUT_A = 0;
+    public static final int SLOT_INPUT_B = 1;
+    public static final int SLOT_OUTPUT = 2;
 
-    private boolean hasIngot;
-    private boolean hasAmethyst;
-    private int progress;
-    private int shards;
+    // Os 3 espaços da máquina
+    private final ItemStackHandler inventory = new ItemStackHandler(3) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            // A saída só recebe itens da própria máquina; as entradas aceitam só ingredientes
+            return slot != SLOT_OUTPUT && RefractorRecipes.isIngredient(stack);
+        }
+    };
+
+    private int progress;     // ticks de sol acumulados
+    private int maxProgress;  // ticks necessários para a receita atual
+    private boolean sunny;    // está recebendo sol agora?
+
+    // Dados enviados para a tela (progresso, total e sol)
+    private final ContainerData dataAccess = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> progress;
+                case 1 -> maxProgress;
+                case 2 -> sunny ? 1 : 0;
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            switch (index) {
+                case 0 -> progress = value;
+                case 1 -> maxProgress = value;
+                case 2 -> sunny = value != 0;
+                default -> { }
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 3;
+        }
+    };
 
     public PrismaticRefractorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PRISMATIC_REFRACTOR.get(), pos, state);
     }
 
-    // ---- Entradas ----
-
-    public boolean insertIngot() {
-        if (hasIngot) {
-            return false;
-        }
-        hasIngot = true;
-        setChanged();
-        return true;
-    }
-
-    public boolean insertAmethyst() {
-        if (hasAmethyst) {
-            return false;
-        }
-        hasAmethyst = true;
-        setChanged();
-        return true;
-    }
-
-    // ---- Clique de mão vazia: coleta os fragmentos ou mostra o estado ----
-
-    public void interact(Player player) {
-        if (shards > 0) {
-            player.getInventory().placeItemBackInInventory(
-                    new ItemStack(ModItems.PRISMATIC_SHARD.get(), shards));
-            player.displayClientMessage(
-                    Component.translatable("message.prismatic_update.refractor.collected", shards), true);
-            shards = 0;
-            setChanged();
-            return;
-        }
-
-        String key;
-        if (hasIngot && hasAmethyst) {
-            key = isSunny(level, worldPosition) ? "working" : "waiting_sun";
-            int percent = progress * 100 / PROCESS_TICKS;
-            player.displayClientMessage(
-                    Component.translatable("message.prismatic_update.refractor." + key, percent), true);
-            return;
-        }
-        if (!hasIngot && !hasAmethyst) {
-            key = "needs_both";
-        } else if (!hasIngot) {
-            key = "needs_ingot";
-        } else {
-            key = "needs_amethyst";
-        }
-        player.displayClientMessage(
-                Component.translatable("message.prismatic_update.refractor." + key), true);
+    public ItemStackHandler getInventory() {
+        return inventory;
     }
 
     // ---- Roda a cada tick no servidor ----
 
     public static void serverTick(Level level, BlockPos pos, BlockState state,
                                   PrismaticRefractorBlockEntity be) {
-        boolean working = be.hasIngot && be.hasAmethyst && isSunny(level, pos);
+        be.sunny = isSunny(level, pos);
 
-        // Acende ou apaga o bloco (muda textura e luz)
+        RefractorRecipes.Recipe recipe = RefractorRecipes.find(
+                be.inventory.getStackInSlot(SLOT_INPUT_A),
+                be.inventory.getStackInSlot(SLOT_INPUT_B));
+        boolean canWork = recipe != null && be.canOutput(recipe);
+        be.maxProgress = canWork ? recipe.ticks() : 0;
+
+        // Acende ou apaga o bloco (muda textura, luz e partículas)
+        boolean working = canWork && be.sunny;
         if (state.getValue(PrismaticRefractorBlock.WORKING) != working) {
             level.setBlock(pos, state.setValue(PrismaticRefractorBlock.WORKING, working), Block.UPDATE_ALL);
         }
-        if (!working) {
+
+        if (!canWork) {
+            if (be.progress != 0) {
+                be.progress = 0;
+                be.setChanged();
+            }
             return;
+        }
+        if (!working) {
+            return; // sem sol: pausa e mantém o progresso
         }
 
         be.progress++;
@@ -101,15 +113,36 @@ public class PrismaticRefractorBlockEntity extends BlockEntity {
             be.setChanged();
         }
 
-        // Terminou: consome as entradas e guarda os fragmentos
-        if (be.progress >= PROCESS_TICKS) {
-            be.hasIngot = false;
-            be.hasAmethyst = false;
+        // Terminou: gasta uma unidade de cada entrada e entrega o resultado
+        if (be.progress >= recipe.ticks()) {
+            be.craft(recipe);
             be.progress = 0;
-            be.shards += SHARDS_PER_BATCH;
             be.setChanged();
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5F, 1.0F);
         }
+    }
+
+    // A saída aguenta mais esse resultado?
+    private boolean canOutput(RefractorRecipes.Recipe recipe) {
+        ItemStack output = inventory.getStackInSlot(SLOT_OUTPUT);
+        if (output.isEmpty()) {
+            return true;
+        }
+        return output.is(recipe.result().get())
+                && output.getCount() + recipe.resultCount() <= output.getMaxStackSize();
+    }
+
+    private void craft(RefractorRecipes.Recipe recipe) {
+        inventory.extractItem(SLOT_INPUT_A, 1, false);
+        inventory.extractItem(SLOT_INPUT_B, 1, false);
+
+        ItemStack output = inventory.getStackInSlot(SLOT_OUTPUT).copy();
+        if (output.isEmpty()) {
+            output = new ItemStack(recipe.result().get(), recipe.resultCount());
+        } else {
+            output.grow(recipe.resultCount());
+        }
+        inventory.setStackInSlot(SLOT_OUTPUT, output);
     }
 
     // Dia, sem chuva, e o topo do bloco enxergando o céu
@@ -122,18 +155,24 @@ public class PrismaticRefractorBlockEntity extends BlockEntity {
 
     // Quando o bloco é quebrado, devolve tudo o que estava dentro
     public void dropContents(Level level, BlockPos pos) {
-        if (hasIngot) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(),
-                    new ItemStack(ModItems.PRISMATIC_INGOT.get()));
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+            }
         }
-        if (hasAmethyst) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(),
-                    new ItemStack(Items.AMETHYST_SHARD));
-        }
-        if (shards > 0) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(),
-                    new ItemStack(ModItems.PRISMATIC_SHARD.get(), shards));
-        }
+    }
+
+    // ---- Janela da máquina ----
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.prismatic_update.prismatic_refractor");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new PrismaticRefractorMenu(containerId, playerInventory, this, dataAccess);
     }
 
     // ---- Salvar e carregar com o mundo ----
@@ -141,18 +180,14 @@ public class PrismaticRefractorBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putBoolean("HasIngot", hasIngot);
-        tag.putBoolean("HasAmethyst", hasAmethyst);
+        tag.put("Inventory", inventory.serializeNBT(registries));
         tag.putInt("Progress", progress);
-        tag.putInt("Shards", shards);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        hasIngot = tag.getBoolean("HasIngot");
-        hasAmethyst = tag.getBoolean("HasAmethyst");
+        inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         progress = tag.getInt("Progress");
-        shards = tag.getInt("Shards");
     }
 }

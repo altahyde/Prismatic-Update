@@ -24,6 +24,7 @@ public class ModItems {
         public static final DeferredItem<Item> RAW_PRISMATIC = ITEMS.registerSimpleItem("raw_prismatic");
         public static final DeferredItem<Item> PRISMATIC_INGOT = ITEMS.registerSimpleItem("prismatic_ingot");
         public static final DeferredItem<Item> PRISMATIC_CORE = ITEMS.registerSimpleItem("prismatic_core");
+        public static final DeferredItem<Item> PRISMATIC_CATALYST = ITEMS.registerSimpleItem("prismatic_catalyst");
 
         // Chips solares
         public static final DeferredItem<Item> SOLAR_CHIP_BASIC = ITEMS.registerSimpleItem("solar_chip_basic");
@@ -121,6 +122,7 @@ public class ModItems {
                         event.accept(SOLAR_CHIP_BASIC);
                         event.accept(SOLAR_CHIP_ADVANCED);
                         event.accept(SOLAR_CHIP_ULTIMATE);
+                        event.accept(PRISMATIC_CATALYST);
                 }
                 if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
                         event.accept(PRISMATIC_ORE_ITEM);

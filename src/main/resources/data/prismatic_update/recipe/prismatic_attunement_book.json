@@ -3,8 +3,7 @@
   "category": "misc",
   "ingredients": [
     { "item": "minecraft:book" },
-    { "item": "minecraft:nether_star" },
-    { "item": "minecraft:netherite_ingot" }
+    { "item": "prismatic_update:prismatic_catalyst" }
   ],
   "result": {
     "id": "minecraft:enchanted_book",
