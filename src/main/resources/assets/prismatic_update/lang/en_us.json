@@ -32,5 +32,7 @@
   "message.prismatic_update.refractor.waiting_sun": "Waiting for sunlight... %s%%",
   "message.prismatic_update.refractor.needs_both": "Insert 1 Prismatic Ingot and 1 Amethyst Shard",
   "message.prismatic_update.refractor.needs_ingot": "Insert 1 Prismatic Ingot",
-  "message.prismatic_update.refractor.needs_amethyst": "Insert 1 Amethyst Shard"
+  "message.prismatic_update.refractor.needs_amethyst": "Insert 1 Amethyst Shard",
+  "entity.prismatic_update.prismatic_elemental": "Prismatic Elemental",
+  "item.prismatic_update.prismatic_elemental_spawn_egg": "Prismatic Elemental Spawn Egg"
 }
