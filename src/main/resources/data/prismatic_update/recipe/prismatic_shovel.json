@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "#": { "item": "prismatic_update:prismatic_stick" },
+    "#": { "item": "prismatic_update:estoporanio_ingot" },
     "X": { "item": "prismatic_update:prismatic_ingot" }
   },
   "pattern": ["X", "#", "#"],

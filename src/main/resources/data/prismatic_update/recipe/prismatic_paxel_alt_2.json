@@ -5,7 +5,7 @@
     "P": { "item": "prismatic_update:prismatic_pickaxe" },
     "A": { "item": "prismatic_update:prismatic_axe" },
     "S": { "item": "prismatic_update:prismatic_shovel" },
-    "#": { "item": "prismatic_update:prismatic_stick" }
+    "#": { "item": "prismatic_update:estoporanio_ingot" }
   },
   "pattern": ["APS", " # ", " # "],
   "result": { "id": "prismatic_update:prismatic_paxel" }

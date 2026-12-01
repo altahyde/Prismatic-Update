@@ -5,7 +5,7 @@
     "G": { "item": "minecraft:glass" },
     "I": { "item": "prismatic_update:prismatic_ingot" },
     "D": { "item": "minecraft:daylight_detector" },
-    "S": { "item": "minecraft:smooth_stone" }
+    "S": { "item": "prismatic_update:estoporanio_block" }
   },
   "pattern": ["GGG", "IDI", "SSS"],
   "result": { "id": "prismatic_update:prismatic_refractor" }

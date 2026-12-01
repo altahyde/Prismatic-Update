@@ -24,6 +24,22 @@ public class ModBlocks {
                     // acende com luz 9 (igual à redstone) quando LIT = true
                     .lightLevel(state -> state.getValue(PrismaticOreBlock.LIT) ? 9 : 0));
 
+    public static final DeferredBlock<Block> ESTOPORANIO_ORE = BLOCKS.registerSimpleBlock(
+            "estoporanio_ore",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(3.0F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE));
+
+    public static final DeferredBlock<Block> DEEPSLATE_ESTOPORANIO_ORE = BLOCKS.registerSimpleBlock(
+            "deepslate_estoporanio_ore",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .strength(4.5F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.DEEPSLATE));
+
     public static final DeferredBlock<PrismaticRefractorBlock> PRISMATIC_REFRACTOR = BLOCKS.registerBlock(
             "prismatic_refractor",
             PrismaticRefractorBlock::new,
@@ -42,6 +58,14 @@ public class ModBlocks {
                     .strength(20.0F, 1200.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.NETHERITE_BLOCK));
+
+    public static final DeferredBlock<Block> ESTOPORANIO_BLOCK = BLOCKS.registerSimpleBlock(
+                    "estoporanio_block",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_CYAN)
+                            .strength(5.0F, 6.0F)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL));
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

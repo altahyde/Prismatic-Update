@@ -31,6 +31,8 @@ public class ModItems {
         public static final DeferredItem<Item> PRISMATIC_INGOT = ITEMS.registerSimpleItem("prismatic_ingot");
         public static final DeferredItem<Item> PRISMATIC_CORE = ITEMS.registerSimpleItem("prismatic_core");
         public static final DeferredItem<Item> PRISMATIC_CATALYST = ITEMS.registerSimpleItem("prismatic_catalyst");
+        public static final DeferredItem<Item> RAW_ESTOPORANIO = ITEMS.registerSimpleItem("raw_estoporanio");
+        public static final DeferredItem<Item> ESTOPORANIO_INGOT = ITEMS.registerSimpleItem("estoporanio_ingot");
 
         // Chips solares
         public static final DeferredItem<Item> SOLAR_CHIP_BASIC = ITEMS.registerSimpleItem("solar_chip_basic");
@@ -41,11 +43,20 @@ public class ModItems {
         public static final DeferredItem<BlockItem> PRISMATIC_ORE_ITEM = ITEMS.registerSimpleBlockItem("prismatic_ore",
                         ModBlocks.PRISMATIC_ORE);
 
+        public static final DeferredItem<BlockItem> ESTOPORANIO_ORE_ITEM = ITEMS
+                        .registerSimpleBlockItem("estoporanio_ore", ModBlocks.ESTOPORANIO_ORE);
+
+        public static final DeferredItem<BlockItem> DEEPSLATE_ESTOPORANIO_ORE_ITEM = ITEMS
+                        .registerSimpleBlockItem("deepslate_estoporanio_ore", ModBlocks.DEEPSLATE_ESTOPORANIO_ORE);
+
         public static final DeferredItem<BlockItem> PRISMATIC_REFRACTOR_ITEM = ITEMS
                         .registerSimpleBlockItem("prismatic_refractor", ModBlocks.PRISMATIC_REFRACTOR);
 
             public static final DeferredItem<BlockItem> PRISMATIC_BLOCK_ITEM =
             ITEMS.registerSimpleBlockItem("prismatic_block", ModBlocks.PRISMATIC_BLOCK);
+
+    public static final DeferredItem<BlockItem> ESTOPORANIO_BLOCK_ITEM =
+            ITEMS.registerSimpleBlockItem("estoporanio_block", ModBlocks.ESTOPORANIO_BLOCK);
 
     // Maçã Prismática: brilha como encantada e dá vários efeitos positivos
     public static final DeferredItem<Item> PRISMATIC_APPLE = ITEMS.register("prismatic_apple",
@@ -144,20 +155,24 @@ public class ModItems {
             private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(PRISMATIC_SHARD);
-            event.accept(PRISMATIC_STICK);
             event.accept(RAW_PRISMATIC);
             event.accept(PRISMATIC_INGOT);
             event.accept(PRISMATIC_CORE);
             event.accept(PRISMATIC_CATALYST);
+            event.accept(RAW_ESTOPORANIO);
+            event.accept(ESTOPORANIO_INGOT);
             event.accept(SOLAR_CHIP_BASIC);
             event.accept(SOLAR_CHIP_ADVANCED);
             event.accept(SOLAR_CHIP_ULTIMATE);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(PRISMATIC_ORE_ITEM);
+            event.accept(ESTOPORANIO_ORE_ITEM);
+            event.accept(DEEPSLATE_ESTOPORANIO_ORE_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(PRISMATIC_BLOCK_ITEM);
+            event.accept(ESTOPORANIO_BLOCK_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(PRISMATIC_REFRACTOR_ITEM);
