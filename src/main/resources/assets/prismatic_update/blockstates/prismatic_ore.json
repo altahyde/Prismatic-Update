@@ -1,6 +1,8 @@
 {
   "variants": {
-    "lit=false": { "model": "prismatic_update:block/prismatic_ore" },
-    "lit=true": { "model": "prismatic_update:block/prismatic_ore_lit" }
+    "lit=false,aurora=false": { "model": "prismatic_update:block/prismatic_ore" },
+    "lit=true,aurora=false": { "model": "prismatic_update:block/prismatic_ore_lit" },
+    "lit=false,aurora=true": { "model": "prismatic_update:block/prismatic_ore_aurora" },
+    "lit=true,aurora=true": { "model": "prismatic_update:block/prismatic_ore_aurora" }
   }
 }

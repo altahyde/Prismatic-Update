@@ -16,15 +16,16 @@ public class PrismaticOreBlock extends Block {
 
     // "aceso" ou "apagado", igual à redstone ore
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    public static final BooleanProperty AURORA = BooleanProperty.create("aurora");
 
     public PrismaticOreBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(LIT, false));
+        registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(AURORA, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, AURORA);
     }
 
     // Verdadeiro se for dia e alguma face do bloco enxergar o céu aberto
@@ -52,8 +53,9 @@ public class PrismaticOreBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         boolean sunlit = receivesSunlight(level, pos);
-        if (state.getValue(LIT) != sunlit) {
-            level.setBlock(pos, state.setValue(LIT, sunlit), Block.UPDATE_ALL);
+        boolean aurora = PrismaticAuroraEvent.isActive(level);
+        if (state.getValue(LIT) != sunlit || state.getValue(AURORA) != aurora) {
+            level.setBlock(pos, state.setValue(LIT, sunlit).setValue(AURORA, aurora), Block.UPDATE_ALL);
         }
         level.scheduleTick(pos, this, 20);
     }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SIS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "prismatic_update:prismatic_shard"
+    },
+    "I": {
+      "item": "prismatic_update:estoporanio_ingot"
+    }
+  },
+  "result": {
+    "id": "prismatic_update:prismatic_shuriken",
+    "count": 4
+  }
+}

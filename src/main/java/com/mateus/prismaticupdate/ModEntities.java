@@ -27,6 +27,30 @@ public class ModEntities {
                     .clientTrackingRange(8)
                     .build("prismatic_elemental"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<PrismaticShurikenEntity>> PRISMATIC_SHURIKEN =
+            ENTITY_TYPES.register("prismatic_shuriken", () -> EntityType.Builder
+                    .<PrismaticShurikenEntity>of(PrismaticShurikenEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("prismatic_shuriken"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PrismaticFragment>> PRISMATIC_FRAGMENT =
+            ENTITY_TYPES.register("prismatic_fragment", () -> EntityType.Builder
+                    .<PrismaticFragment>of(PrismaticFragment::new, MobCategory.MONSTER)
+                    .sized(0.35F, 0.55F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build("prismatic_fragment"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PrismaticFlashbangEntity>> PRISMATIC_FLASHBANG =
+            ENTITY_TYPES.register("prismatic_flashbang", () -> EntityType.Builder
+                    .<PrismaticFlashbangEntity>of(PrismaticFlashbangEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("prismatic_flashbang"));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }
@@ -35,6 +59,7 @@ public class ModEntities {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(PRISMATIC_ELEMENTAL.get(), PrismaticElemental.createAttributes().build());
+        event.put(PRISMATIC_FRAGMENT.get(), PrismaticFragment.createAttributes().build());
     }
 
     // Liga a regra de nascimento natural

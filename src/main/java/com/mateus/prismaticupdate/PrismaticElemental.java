@@ -88,6 +88,10 @@ public class PrismaticElemental extends Monster {
             return;
         }
 
+        if (level() instanceof ServerLevel serverLevel) {
+            spawnProtectionFragments(serverLevel);
+        }
+
         // No servidor: à noite ele se dissipa (a não ser que tenha nome)
         if (!level().isDay() && !hasCustomName()) {
             dissipateTimer++;
@@ -100,6 +104,22 @@ public class PrismaticElemental extends Monster {
             }
         } else {
             dissipateTimer = 0;
+        }
+    }
+
+    private void spawnProtectionFragments(ServerLevel serverLevel) {
+        if (getPersistentData().getBoolean("PrismaticFragmentsSpawned")) {
+            return;
+        }
+
+        getPersistentData().putBoolean("PrismaticFragmentsSpawned", true);
+        for (int i = 0; i < 2; i++) {
+            PrismaticFragment fragment = new PrismaticFragment(ModEntities.PRISMATIC_FRAGMENT.get(), serverLevel);
+            fragment.setElementalOwner(this);
+            fragment.setPersistenceRequired();
+            double offset = i == 0 ? -0.8 : 0.8;
+            fragment.moveTo(getX() + offset, getY(), getZ() + offset, getYRot(), 0.0F);
+            serverLevel.addFreshEntity(fragment);
         }
     }
 

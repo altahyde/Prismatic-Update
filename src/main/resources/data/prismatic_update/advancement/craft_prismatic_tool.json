@@ -1,0 +1,79 @@
+{
+  "parent": "prismatic_update:find_first_ore",
+  "display": {
+    "icon": {
+      "id": "prismatic_update:prismatic_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.prismatic_update.craft_prismatic_tool.title"
+    },
+    "description": {
+      "translate": "advancements.prismatic_update.craft_prismatic_tool.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_sword": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_sword"
+      }
+    },
+    "craft_pickaxe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_pickaxe"
+      }
+    },
+    "craft_axe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_axe"
+      }
+    },
+    "craft_shovel": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_shovel"
+      }
+    },
+    "craft_hoe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_hoe"
+      }
+    },
+    "craft_paxel": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_paxel"
+      }
+    },
+    "craft_paxel_alt_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_paxel_alt_1"
+      }
+    },
+    "craft_paxel_alt_2": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "prismatic_update:prismatic_paxel_alt_2"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_sword",
+      "craft_pickaxe",
+      "craft_axe",
+      "craft_shovel",
+      "craft_hoe",
+      "craft_paxel",
+      "craft_paxel_alt_1",
+      "craft_paxel_alt_2"
+    ]
+  ]
+}

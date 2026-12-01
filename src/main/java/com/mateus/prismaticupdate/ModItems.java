@@ -33,6 +33,13 @@ public class ModItems {
         public static final DeferredItem<Item> PRISMATIC_CATALYST = ITEMS.registerSimpleItem("prismatic_catalyst");
         public static final DeferredItem<Item> RAW_ESTOPORANIO = ITEMS.registerSimpleItem("raw_estoporanio");
         public static final DeferredItem<Item> ESTOPORANIO_INGOT = ITEMS.registerSimpleItem("estoporanio_ingot");
+        public static final DeferredItem<Item> ESTOPORANIO_NUGGET = ITEMS.registerSimpleItem("estoporanio_nugget");
+        public static final DeferredItem<PrismaticShurikenItem> PRISMATIC_SHURIKEN = ITEMS.register(
+                        "prismatic_shuriken",
+                        () -> new PrismaticShurikenItem(new Item.Properties().stacksTo(16)));
+        public static final DeferredItem<PrismaticFlashbangItem> PRISMATIC_FLASHBANG = ITEMS.register(
+                        "prismatic_flashbang",
+                        () -> new PrismaticFlashbangItem(new Item.Properties().stacksTo(16)));
 
         // Chips solares
         public static final DeferredItem<Item> SOLAR_CHIP_BASIC = ITEMS.registerSimpleItem("solar_chip_basic");
@@ -105,22 +112,22 @@ public class ModItems {
 
         // Armadura (durabilidade = fator 45 vezes o valor base de cada peça)
         public static final DeferredItem<ArmorItem> PRISMATIC_HELMET = ITEMS.register("prismatic_helmet",
-                        () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.HELMET,
+                        () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.HELMET,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.HELMET.getDurability(45))));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_CHESTPLATE = ITEMS.register("prismatic_chestplate",
-                        () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.CHESTPLATE,
+                        () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.CHESTPLATE,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_LEGGINGS = ITEMS.register("prismatic_leggings",
-                        () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.LEGGINGS,
+                        () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.LEGGINGS,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.LEGGINGS.getDurability(45))));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_BOOTS = ITEMS.register("prismatic_boots",
-                        () -> new ArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.BOOTS,
+                        () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.BOOTS,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.BOOTS.getDurability(45))));
 
@@ -161,6 +168,7 @@ public class ModItems {
             event.accept(PRISMATIC_CATALYST);
             event.accept(RAW_ESTOPORANIO);
             event.accept(ESTOPORANIO_INGOT);
+            event.accept(ESTOPORANIO_NUGGET);
             event.accept(SOLAR_CHIP_BASIC);
             event.accept(SOLAR_CHIP_ADVANCED);
             event.accept(SOLAR_CHIP_ULTIMATE);
@@ -187,6 +195,8 @@ public class ModItems {
             event.accept(PRISMATIC_CHESTPLATE);
             event.accept(PRISMATIC_LEGGINGS);
             event.accept(PRISMATIC_BOOTS);
+            event.accept(PRISMATIC_SHURIKEN);
+            event.accept(PRISMATIC_FLASHBANG);
             event.accept(SOLAR_CHESTPLATE_BASIC);
             event.accept(SOLAR_CHESTPLATE_ADVANCED);
             event.accept(SOLAR_CHESTPLATE_ULTIMATE);

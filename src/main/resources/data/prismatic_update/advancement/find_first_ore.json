@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "prismatic_update:prismatic_ore"
+    },
+    "title": {
+      "translate": "advancements.prismatic_update.find_first_ore.title"
+    },
+    "description": {
+      "translate": "advancements.prismatic_update.find_first_ore.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find_ore": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_update:raw_prismatic",
+              "prismatic_update:raw_estoporanio",
+              "prismatic_update:prismatic_ore",
+              "prismatic_update:estoporanio_ore",
+              "prismatic_update:deepslate_estoporanio_ore"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

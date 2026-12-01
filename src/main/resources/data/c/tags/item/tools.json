@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "prismatic_update:prismatic_sword",
+    "prismatic_update:prismatic_pickaxe",
+    "prismatic_update:prismatic_axe",
+    "prismatic_update:prismatic_shovel",
+    "prismatic_update:prismatic_hoe",
+    "prismatic_update:prismatic_paxel",
+    "prismatic_update:prismatic_shuriken"
+  ]
+}

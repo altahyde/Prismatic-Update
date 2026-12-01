@@ -24,9 +24,9 @@ public class ElementalSpawner {
     // ---- Ajustes ----
     private static final double SPAWN_CHANCE = 1.0;     // 1.0 = 100%. Depois troque para 0.5 (50%)
     private static final int CHECK_INTERVAL = 100;      // confere a cada 5 segundos
-    private static final int MIN_DISTANCE = 24;         // distância mínima do jogador
-    private static final int MAX_DISTANCE = 48;         // distância máxima do jogador
-    private static final int NO_ELEMENTAL_RADIUS = 96;  // não nasce outro se já houver um por perto
+    private static final int MIN_DISTANCE = 12;         // distância mínima do jogador
+    private static final int MAX_DISTANCE = 24;         // mantém o Elemental dentro do alcance de perseguição
+    private static final int NO_ELEMENTAL_RADIUS = 48;  // evita bloquear o spawn por um Elemental distante
 
     private static final String KEY_LAST_DAY = "prismatic_elemental_last_day";
 
@@ -82,7 +82,7 @@ public class ElementalSpawner {
 
     // Procura um ponto de superfície em volta do jogador e faz o Elemental nascer
     private static boolean trySpawn(ServerLevel level, Player player) {
-        for (int attempt = 0; attempt < 20; attempt++) {
+        for (int attempt = 0; attempt < 40; attempt++) {
             double angle = level.random.nextDouble() * Math.PI * 2;
             double distance = MIN_DISTANCE + level.random.nextDouble() * (MAX_DISTANCE - MIN_DISTANCE);
             int x = Mth.floor(player.getX() + Math.cos(angle) * distance);

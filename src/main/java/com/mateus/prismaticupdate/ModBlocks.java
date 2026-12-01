@@ -22,7 +22,8 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
                     // acende com luz 9 (igual à redstone) quando LIT = true
-                    .lightLevel(state -> state.getValue(PrismaticOreBlock.LIT) ? 9 : 0));
+                    .lightLevel(state -> state.getValue(PrismaticOreBlock.LIT)
+                            || state.getValue(PrismaticOreBlock.AURORA) ? 9 : 0));
 
     public static final DeferredBlock<Block> ESTOPORANIO_ORE = BLOCKS.registerSimpleBlock(
             "estoporanio_ore",
