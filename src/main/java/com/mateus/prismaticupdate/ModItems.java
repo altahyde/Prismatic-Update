@@ -26,6 +26,7 @@ public class ModItems {
 
         // Materiais
         public static final DeferredItem<Item> PRISMATIC_SHARD = ITEMS.registerSimpleItem("prismatic_shard");
+        public static final DeferredItem<Item> PRISMATIC_STICK = ITEMS.registerSimpleItem("prismatic_stick");
         public static final DeferredItem<Item> RAW_PRISMATIC = ITEMS.registerSimpleItem("raw_prismatic");
         public static final DeferredItem<Item> PRISMATIC_INGOT = ITEMS.registerSimpleItem("prismatic_ingot");
         public static final DeferredItem<Item> PRISMATIC_CORE = ITEMS.registerSimpleItem("prismatic_core");
@@ -143,6 +144,7 @@ public class ModItems {
             private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(PRISMATIC_SHARD);
+            event.accept(PRISMATIC_STICK);
             event.accept(RAW_PRISMATIC);
             event.accept(PRISMATIC_INGOT);
             event.accept(PRISMATIC_CORE);

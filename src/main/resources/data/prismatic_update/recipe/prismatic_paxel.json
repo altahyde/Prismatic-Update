@@ -4,8 +4,9 @@
   "key": {
     "P": { "item": "prismatic_update:prismatic_pickaxe" },
     "A": { "item": "prismatic_update:prismatic_axe" },
-    "S": { "item": "prismatic_update:prismatic_shovel" }
+    "S": { "item": "prismatic_update:prismatic_shovel" },
+    "#": { "item": "prismatic_update:prismatic_stick" }
   },
-  "pattern": ["PA", "S "],
+  "pattern": ["PAS", " # ", " # "],
   "result": { "id": "prismatic_update:prismatic_paxel" }
 }
