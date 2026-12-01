@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "prismatic_update:block/prismatic_block" }
+  }
+}

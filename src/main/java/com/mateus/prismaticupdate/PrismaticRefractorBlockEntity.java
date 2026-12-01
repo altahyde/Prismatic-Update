@@ -39,6 +39,9 @@ public class PrismaticRefractorBlockEntity extends BlockEntity implements MenuPr
         }
     };
 
+    // O que funis e tubos enxergam (com as regras de automação)
+    private final RefractorAutomationHandler automationHandler = new RefractorAutomationHandler(inventory);
+
     private int progress;     // ticks de sol acumulados
     private int maxProgress;  // ticks necessários para a receita atual
     private boolean sunny;    // está recebendo sol agora?
@@ -77,6 +80,10 @@ public class PrismaticRefractorBlockEntity extends BlockEntity implements MenuPr
 
     public ItemStackHandler getInventory() {
         return inventory;
+    }
+
+    public RefractorAutomationHandler getAutomationHandler() {
+        return automationHandler;
     }
 
     // ---- Roda a cada tick no servidor ----

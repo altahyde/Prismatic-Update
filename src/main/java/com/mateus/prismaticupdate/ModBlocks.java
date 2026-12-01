@@ -6,6 +6,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.block.Block;
 
 public class ModBlocks {
 
@@ -33,6 +34,14 @@ public class ModBlocks {
                     .sound(SoundType.STONE)
                     // luz 10 enquanto está funcionando
                     .lightLevel(state -> state.getValue(PrismaticRefractorBlock.WORKING) ? 10 : 0));
+
+        public static final DeferredBlock<Block> PRISMATIC_BLOCK = BLOCKS.registerSimpleBlock(
+            "prismatic_block",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_MAGENTA)
+                    .strength(20.0F, 1200.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK));
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

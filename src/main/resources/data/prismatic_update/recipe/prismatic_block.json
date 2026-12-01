@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": { "item": "prismatic_update:prismatic_ingot" }
+  },
+  "pattern": ["III", "III", "III"],
+  "result": { "id": "prismatic_update:prismatic_block" }
+}

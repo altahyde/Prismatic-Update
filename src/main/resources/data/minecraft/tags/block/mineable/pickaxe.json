@@ -1,6 +1,7 @@
 {
   "values": [
     "prismatic_update:prismatic_ore",
-    "prismatic_update:prismatic_refractor"
+    "prismatic_update:prismatic_refractor",
+    "prismatic_update:prismatic_block"
   ]
 }

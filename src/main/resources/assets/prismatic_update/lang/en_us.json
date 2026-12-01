@@ -4,6 +4,8 @@
   "item.prismatic_update.prismatic_ingot": "Prismatic Ingot",
   "item.prismatic_update.prismatic_catalyst": "Prismatic Catalyst",
   "block.prismatic_update.prismatic_ore": "Prismatic Ore",
+  "block.prismatic_update.prismatic_block": "Block of Prismatic",
+  "item.prismatic_update.prismatic_apple": "Prismatic Apple",
   "enchantment.prismatic_update.prismatic_attunement": "Prismatic Attunement",
   "message.prismatic_update.need_attunement": "Your pickaxe is not attuned to Prismatic Ore",
   "item.prismatic_update.prismatic_sword": "Prismatic Sword",

@@ -14,6 +14,11 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Rarity;
 
 public class ModItems {
 
@@ -37,6 +42,25 @@ public class ModItems {
 
         public static final DeferredItem<BlockItem> PRISMATIC_REFRACTOR_ITEM = ITEMS
                         .registerSimpleBlockItem("prismatic_refractor", ModBlocks.PRISMATIC_REFRACTOR);
+
+            public static final DeferredItem<BlockItem> PRISMATIC_BLOCK_ITEM =
+            ITEMS.registerSimpleBlockItem("prismatic_block", ModBlocks.PRISMATIC_BLOCK);
+
+    // Maçã Prismática: brilha como encantada e dá vários efeitos positivos
+    public static final DeferredItem<Item> PRISMATIC_APPLE = ITEMS.register("prismatic_apple",
+            () -> new Item(new Item.Properties()
+                    .rarity(Rarity.EPIC)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .food(new FoodProperties.Builder()
+                            .nutrition(4)
+                            .saturationModifier(1.2F)
+                            .alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 400, 2), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 3600, 4), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 1), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000, 0), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1), 1.0F)
+                            .build())));
 
         public static final DeferredItem<DeferredSpawnEggItem> PRISMATIC_ELEMENTAL_SPAWN_EGG = ITEMS.register(
                         "prismatic_elemental_spawn_egg",
@@ -113,42 +137,49 @@ public class ModItems {
                 eventBus.addListener(ModItems::addToCreativeTabs);
         }
 
-        private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-                if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-                        event.accept(PRISMATIC_SHARD);
-                        event.accept(RAW_PRISMATIC);
-                        event.accept(PRISMATIC_INGOT);
-                        event.accept(PRISMATIC_CORE);
-                        event.accept(SOLAR_CHIP_BASIC);
-                        event.accept(SOLAR_CHIP_ADVANCED);
-                        event.accept(SOLAR_CHIP_ULTIMATE);
-                        event.accept(PRISMATIC_CATALYST);
-                }
-                if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-                        event.accept(PRISMATIC_ORE_ITEM);
-                }
-                if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-                        event.accept(PRISMATIC_REFRACTOR_ITEM);
-                }
-                if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-                        event.accept(PRISMATIC_SWORD);
-                        event.accept(PRISMATIC_AXE);
-                        event.accept(PRISMATIC_HELMET);
-                        event.accept(PRISMATIC_CHESTPLATE);
-                        event.accept(PRISMATIC_LEGGINGS);
-                        event.accept(PRISMATIC_BOOTS);
-                        event.accept(SOLAR_CHESTPLATE_BASIC);
-                        event.accept(SOLAR_CHESTPLATE_ADVANCED);
-                        event.accept(SOLAR_CHESTPLATE_ULTIMATE);
-                }
-                if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-                        event.accept(PRISMATIC_PICKAXE);
-                        event.accept(PRISMATIC_AXE);
-                        event.accept(PRISMATIC_SHOVEL);
-                        event.accept(PRISMATIC_HOE);
-                }
-                if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-                        event.accept(PRISMATIC_ELEMENTAL_SPAWN_EGG);
-                }
+            private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(PRISMATIC_SHARD);
+            event.accept(RAW_PRISMATIC);
+            event.accept(PRISMATIC_INGOT);
+            event.accept(PRISMATIC_CORE);
+            event.accept(PRISMATIC_CATALYST);
+            event.accept(SOLAR_CHIP_BASIC);
+            event.accept(SOLAR_CHIP_ADVANCED);
+            event.accept(SOLAR_CHIP_ULTIMATE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(PRISMATIC_ORE_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(PRISMATIC_BLOCK_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(PRISMATIC_REFRACTOR_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(PRISMATIC_APPLE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(PRISMATIC_SWORD);
+            event.accept(PRISMATIC_AXE);
+            event.accept(PRISMATIC_HELMET);
+            event.accept(PRISMATIC_CHESTPLATE);
+            event.accept(PRISMATIC_LEGGINGS);
+            event.accept(PRISMATIC_BOOTS);
+            event.accept(SOLAR_CHESTPLATE_BASIC);
+            event.accept(SOLAR_CHESTPLATE_ADVANCED);
+            event.accept(SOLAR_CHESTPLATE_ULTIMATE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(PRISMATIC_PICKAXE);
+            event.accept(PRISMATIC_AXE);
+            event.accept(PRISMATIC_SHOVEL);
+            event.accept(PRISMATIC_HOE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(PRISMATIC_ELEMENTAL_SPAWN_EGG);
+        }
         }
 }
+

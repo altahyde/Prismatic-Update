@@ -4,6 +4,8 @@
   "item.prismatic_update.prismatic_ingot": "Lingote Prismático",
   "item.prismatic_update.prismatic_catalyst": "Catalisador Prismático",
   "block.prismatic_update.prismatic_ore": "Minério Prismático",
+  "block.prismatic_update.prismatic_block": "Bloco Prismático",
+  "item.prismatic_update.prismatic_apple": "Maçã Prismática",
   "enchantment.prismatic_update.prismatic_attunement": "Sintonia Prismática",
   "message.prismatic_update.need_attunement": "Sua picareta não está sintonizada com o Minério Prismático",
   "item.prismatic_update.prismatic_sword": "Espada Prismática",
