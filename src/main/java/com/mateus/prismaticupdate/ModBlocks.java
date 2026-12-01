@@ -27,18 +27,20 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ESTOPORANIO_ORE = BLOCKS.registerSimpleBlock(
             "estoporanio_ore",
             BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.STONE)
+                    .mapColor(MapColor.COLOR_RED)
                     .strength(3.0F, 3.0F)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE));
+                    .sound(SoundType.STONE)
+                    .lightLevel(state -> 5));
 
     public static final DeferredBlock<Block> DEEPSLATE_ESTOPORANIO_ORE = BLOCKS.registerSimpleBlock(
             "deepslate_estoporanio_ore",
             BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.DEEPSLATE)
+                    .mapColor(MapColor.COLOR_RED)
                     .strength(4.5F, 3.0F)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.DEEPSLATE));
+                    .sound(SoundType.DEEPSLATE)
+                    .lightLevel(state -> 5));
 
     public static final DeferredBlock<PrismaticRefractorBlock> PRISMATIC_REFRACTOR = BLOCKS.registerBlock(
             "prismatic_refractor",
@@ -62,7 +64,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ESTOPORANIO_BLOCK = BLOCKS.registerSimpleBlock(
                     "estoporanio_block",
                     BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_CYAN)
+                            .mapColor(MapColor.COLOR_RED)
                             .strength(5.0F, 6.0F)
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.METAL));

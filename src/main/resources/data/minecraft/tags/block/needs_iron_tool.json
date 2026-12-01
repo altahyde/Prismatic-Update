@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "prismatic_update:prismatic_refractor",
-    "prismatic_update:estoporanio_ore",
-    "prismatic_update:deepslate_estoporanio_ore",
     "prismatic_update:estoporanio_block"
   ]
 }

@@ -1,6 +1,9 @@
 {
+  "replace": false,
   "values": [
     "prismatic_update:prismatic_ore",
-    "prismatic_update:prismatic_block"
+    "prismatic_update:prismatic_block",
+    "prismatic_update:estoporanio_ore",
+    "prismatic_update:deepslate_estoporanio_ore"
   ]
 }
