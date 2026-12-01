@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -24,12 +25,12 @@ public class OreMiningRules {
     // Roda toda vez que o jogo calcula a velocidade de quebra de um bloco
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        if (!event.getState().is(ModBlocks.PRISMATIC_ORE.get())) {
-            return; // só nos interessa o minério prismático
+        if (!isProtectedBlock(event.getState())) {
+            return; // só nos interessa o minério e o bloco prismático
         }
 
         Player player = event.getEntity();
-        if (!canMinePrismaticOre(player)) {
+        if (!canMinePrismatic(player)) {
             event.setNewSpeed(0.0F); // velocidade zero = não quebra
 
             // No cliente, mostra um aviso na tela (a cada 2 segundos)
@@ -40,11 +41,17 @@ public class OreMiningRules {
         }
     }
 
-        // Pode minerar com a picareta prismática, ou com picareta de netherite sintonizada
-    private static boolean canMinePrismaticOre(Player player) {
+    // Blocos que só podem ser quebrados com a ferramenta certa
+    private static boolean isProtectedBlock(BlockState state) {
+        return state.is(ModBlocks.PRISMATIC_ORE.get())
+                || state.is(ModBlocks.PRISMATIC_BLOCK.get());
+    }
+
+    // Pode minerar com a picareta prismática, ou com picareta de netherite sintonizada
+    private static boolean canMinePrismatic(Player player) {
         ItemStack tool = player.getMainHandItem();
 
-        // A picareta prismática sempre pode minerar o minério
+        // A picareta prismática sempre pode
         if (tool.is(ModItems.PRISMATIC_PICKAXE.get())) {
             return true;
         }
@@ -59,4 +66,4 @@ public class OreMiningRules {
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, tool) > 0)
                 .orElse(false);
     }
-    }
+}
