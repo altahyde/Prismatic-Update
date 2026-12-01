@@ -21,12 +21,12 @@ public class ModArmorMaterials {
 
     public static final Holder<ArmorMaterial> PRISMATIC = ARMOR_MATERIALS.register("prismatic",
             () -> new ArmorMaterial(
-                    // Defesa de cada peça (total 25)
+                    // Defesa de cada peça (total 30)
                     Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                        map.put(ArmorItem.Type.HELMET, 4);
+                        map.put(ArmorItem.Type.HELMET, 6);
                         map.put(ArmorItem.Type.CHESTPLATE, 10);
-                        map.put(ArmorItem.Type.LEGGINGS, 7);
-                        map.put(ArmorItem.Type.BOOTS, 4);
+                        map.put(ArmorItem.Type.LEGGINGS, 8);
+                        map.put(ArmorItem.Type.BOOTS, 6);
                         map.put(ArmorItem.Type.BODY, 11); // armadura de animais
                     }),
                     20,                                       // encantabilidade

@@ -70,23 +70,26 @@ public class ModItems {
         // Ferramentas (resistentes a fogo, como a netherite)
         public static final DeferredItem<SwordItem> PRISMATIC_SWORD = ITEMS.register("prismatic_sword",
                         () -> new SwordItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
-                                        .attributes(SwordItem.createAttributes(ModTiers.PRISMATIC, 3, -2.4F))));
+                                        .attributes(SwordItem.createAttributes(ModTiers.PRISMATIC, 6.0F, -2.4F))));
 
         public static final DeferredItem<PickaxeItem> PRISMATIC_PICKAXE = ITEMS.register("prismatic_pickaxe",
                         () -> new PickaxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
-                                        .attributes(PickaxeItem.createAttributes(ModTiers.PRISMATIC, 1.0F, -2.8F))));
+                                        .attributes(PickaxeItem.createAttributes(ModTiers.PRISMATIC, 4.0F, -2.8F))));
 
         public static final DeferredItem<AxeItem> PRISMATIC_AXE = ITEMS.register("prismatic_axe",
                         () -> new AxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
-                                        .attributes(AxeItem.createAttributes(ModTiers.PRISMATIC, 5.0F, -3.0F))));
+                                        .attributes(AxeItem.createAttributes(ModTiers.PRISMATIC, 7.5F, -3.0F))));
 
         public static final DeferredItem<ShovelItem> PRISMATIC_SHOVEL = ITEMS.register("prismatic_shovel",
                         () -> new ShovelItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
-                                        .attributes(ShovelItem.createAttributes(ModTiers.PRISMATIC, 1.5F, -3.0F))));
+                                        .attributes(ShovelItem.createAttributes(ModTiers.PRISMATIC, 3.0F, -3.0F))));
 
         public static final DeferredItem<HoeItem> PRISMATIC_HOE = ITEMS.register("prismatic_hoe",
                         () -> new HoeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
-                                        .attributes(HoeItem.createAttributes(ModTiers.PRISMATIC, -4.0F, 0.0F))));
+                                        .attributes(HoeItem.createAttributes(ModTiers.PRISMATIC, 2.0F, 0.0F))));
+
+        public static final DeferredItem<PrismaticPaxelItem> PRISMATIC_PAXEL = ITEMS.register("prismatic_paxel",
+                        () -> new PrismaticPaxelItem(ModTiers.PRISMATIC, new Item.Properties()));
 
         // Armadura (durabilidade = fator 45 vezes o valor base de cada peça)
         public static final DeferredItem<ArmorItem> PRISMATIC_HELMET = ITEMS.register("prismatic_helmet",
@@ -176,6 +179,7 @@ public class ModItems {
             event.accept(PRISMATIC_AXE);
             event.accept(PRISMATIC_SHOVEL);
             event.accept(PRISMATIC_HOE);
+            event.accept(PRISMATIC_PAXEL);
         }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(PRISMATIC_ELEMENTAL_SPAWN_EGG);

@@ -51,8 +51,8 @@ public class OreMiningRules {
     private static boolean canMinePrismatic(Player player) {
         ItemStack tool = player.getMainHandItem();
 
-        // A picareta prismática sempre pode
-        if (tool.is(ModItems.PRISMATIC_PICKAXE.get())) {
+        // A picareta e a paxel prismáticas sempre podem
+        if (tool.is(ModItems.PRISMATIC_PICKAXE.get()) || tool.is(ModItems.PRISMATIC_PAXEL.get())) {
             return true;
         }
 

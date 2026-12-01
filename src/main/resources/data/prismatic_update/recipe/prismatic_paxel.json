@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": { "item": "prismatic_update:prismatic_pickaxe" },
+    "A": { "item": "prismatic_update:prismatic_axe" },
+    "S": { "item": "prismatic_update:prismatic_shovel" }
+  },
+  "pattern": ["PA", "S "],
+  "result": { "id": "prismatic_update:prismatic_paxel" }
+}
