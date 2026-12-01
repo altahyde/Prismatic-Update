@@ -1,11 +1,9 @@
 package com.mateus.prismaticupdate;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,9 +23,15 @@ public class PrismaticGuideBook {
             return;
         }
 
-        ItemStack guide = new ItemStack(Items.WRITTEN_BOOK);
-        guide.set(DataComponents.CUSTOM_NAME, Component.translatable("item.prismatic_update.guide_book"));
-        guide.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+        ItemStack guide = new ItemStack(ModItems.PRISMATIC_GUIDE_BOOK.get());
+        if (!player.getInventory().add(guide)) {
+            player.drop(guide, false);
+        }
+        player.getPersistentData().putBoolean(RECEIVED_GUIDE_KEY, true);
+    }
+
+    public static WrittenBookContent createContent() {
+        return new WrittenBookContent(
                 Filterable.passThrough("Prismatic Update Guide"),
                 "Prismatic Update",
                 0,
@@ -38,11 +42,6 @@ public class PrismaticGuideBook {
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page4")),
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page5")),
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page6"))),
-                true));
-
-        if (!player.getInventory().add(guide)) {
-            player.drop(guide, false);
-        }
-        player.getPersistentData().putBoolean(RECEIVED_GUIDE_KEY, true);
+                true);
     }
 }

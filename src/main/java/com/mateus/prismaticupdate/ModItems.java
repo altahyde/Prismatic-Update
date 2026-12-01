@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.WrittenBookItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -37,6 +38,12 @@ public class ModItems {
         public static final DeferredItem<PrismaticShurikenItem> PRISMATIC_SHURIKEN = ITEMS.register(
                         "prismatic_shuriken",
                         () -> new PrismaticShurikenItem(new Item.Properties().stacksTo(16)));
+        public static final DeferredItem<WrittenBookItem> PRISMATIC_GUIDE_BOOK = ITEMS.register(
+                        "prismatic_guide_book",
+                        () -> new WrittenBookItem(new Item.Properties()
+                                        .stacksTo(1)
+                                        .component(DataComponents.WRITTEN_BOOK_CONTENT,
+                                                        PrismaticGuideBook.createContent())));
         public static final DeferredItem<PrismaticFlashbangItem> PRISMATIC_FLASHBANG = ITEMS.register(
                         "prismatic_flashbang",
                         () -> new PrismaticFlashbangItem(new Item.Properties().stacksTo(16)));
@@ -202,6 +209,7 @@ public class ModItems {
             event.accept(SOLAR_CHESTPLATE_ULTIMATE);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(PRISMATIC_GUIDE_BOOK);
             event.accept(PRISMATIC_PICKAXE);
             event.accept(PRISMATIC_AXE);
             event.accept(PRISMATIC_SHOVEL);
