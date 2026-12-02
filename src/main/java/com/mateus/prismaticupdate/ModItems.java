@@ -141,21 +141,21 @@ public class ModItems {
         // ultimate)
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_BASIC = ITEMS.register(
                         "solar_chestplate_basic",
-                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_BASIC,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
                                         1));
 
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ADVANCED = ITEMS.register(
                         "solar_chestplate_advanced",
-                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_ADVANCED,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
                                         2));
 
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ULTIMATE = ITEMS.register(
                         "solar_chestplate_ultimate",
-                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC,
+                        () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_ULTIMATE,
                                         new Item.Properties().fireResistant()
                                                         .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
                                         3));

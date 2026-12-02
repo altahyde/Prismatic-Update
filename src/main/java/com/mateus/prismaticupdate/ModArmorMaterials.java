@@ -20,23 +20,31 @@ public class ModArmorMaterials {
             DeferredRegister.create(Registries.ARMOR_MATERIAL, "prismatic_update");
 
     public static final Holder<ArmorMaterial> PRISMATIC = ARMOR_MATERIALS.register("prismatic",
-            () -> new ArmorMaterial(
-                    // Defesa de cada peça (total 30)
-                    Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                        map.put(ArmorItem.Type.HELMET, 6);
-                        map.put(ArmorItem.Type.CHESTPLATE, 10);
-                        map.put(ArmorItem.Type.LEGGINGS, 8);
-                        map.put(ArmorItem.Type.BOOTS, 6);
-                        map.put(ArmorItem.Type.BODY, 11); // armadura de animais
-                    }),
-                    20,                                       // encantabilidade
-                    SoundEvents.ARMOR_EQUIP_NETHERITE,        // som ao equipar
-                    () -> Ingredient.of(ModItems.PRISMATIC_INGOT.get()), // material de reparo
-                    // Nome base das texturas: prismatic_layer_1.png e prismatic_layer_2.png
-                    List.of(new ArmorMaterial.Layer(
-                            ResourceLocation.fromNamespaceAndPath("prismatic_update", "prismatic"))),
-                    4.0F,    // toughness
-                    0.15F)); // resistência a empurrão (por peça)
+            () -> createMaterial("prismatic"));
+    public static final Holder<ArmorMaterial> PRISMATIC_SOLAR_BASIC = ARMOR_MATERIALS.register(
+            "prismatic_solar_basic", () -> createMaterial("solar_chestplate_basic"));
+    public static final Holder<ArmorMaterial> PRISMATIC_SOLAR_ADVANCED = ARMOR_MATERIALS.register(
+            "prismatic_solar_advanced", () -> createMaterial("solar_chestplate_advanced"));
+    public static final Holder<ArmorMaterial> PRISMATIC_SOLAR_ULTIMATE = ARMOR_MATERIALS.register(
+            "prismatic_solar_ultimate", () -> createMaterial("solar_chestplate_ultimate"));
+
+    private static ArmorMaterial createMaterial(String textureName) {
+        return new ArmorMaterial(
+                Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+                    map.put(ArmorItem.Type.HELMET, 6);
+                    map.put(ArmorItem.Type.CHESTPLATE, 10);
+                    map.put(ArmorItem.Type.LEGGINGS, 8);
+                    map.put(ArmorItem.Type.BOOTS, 6);
+                    map.put(ArmorItem.Type.BODY, 11);
+                }),
+                20,
+                SoundEvents.ARMOR_EQUIP_NETHERITE,
+                () -> Ingredient.of(ModItems.PRISMATIC_INGOT.get()),
+                List.of(new ArmorMaterial.Layer(
+                        ResourceLocation.fromNamespaceAndPath("prismatic_update", textureName))),
+                4.0F,
+                0.15F);
+    }
 
     public static void register(IEventBus eventBus) {
         ARMOR_MATERIALS.register(eventBus);
