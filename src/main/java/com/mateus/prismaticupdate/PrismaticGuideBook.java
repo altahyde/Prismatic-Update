@@ -41,7 +41,12 @@ public class PrismaticGuideBook {
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page3")),
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page4")),
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page5")),
-                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page6"))),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page6")),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page7")),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page8")),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page9")),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page10")),
+                        Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page11"))),
                 true);
     }
 }
