@@ -33,7 +33,7 @@ public class PrismaticGuideBook {
     public static WrittenBookContent createContent() {
         return new WrittenBookContent(
                 Filterable.passThrough("Prismatic Update Guide"),
-                "Prismatic Update",
+                "altahyde",
                 0,
                 List.of(
                         Filterable.passThrough(Component.translatable("book.prismatic_update.guide.page1")),

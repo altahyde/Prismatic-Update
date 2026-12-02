@@ -9,7 +9,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.WrittenBookItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -38,9 +37,9 @@ public class ModItems {
         public static final DeferredItem<PrismaticShurikenItem> PRISMATIC_SHURIKEN = ITEMS.register(
                         "prismatic_shuriken",
                         () -> new PrismaticShurikenItem(new Item.Properties().stacksTo(16)));
-        public static final DeferredItem<WrittenBookItem> PRISMATIC_GUIDE_BOOK = ITEMS.register(
+        public static final DeferredItem<PrismaticGuideBookItem> PRISMATIC_GUIDE_BOOK = ITEMS.register(
                         "prismatic_guide_book",
-                        () -> new WrittenBookItem(new Item.Properties()
+                        () -> new PrismaticGuideBookItem(new Item.Properties()
                                         .stacksTo(1)
                                         .component(DataComponents.WRITTEN_BOOK_CONTENT,
                                                         PrismaticGuideBook.createContent())));
