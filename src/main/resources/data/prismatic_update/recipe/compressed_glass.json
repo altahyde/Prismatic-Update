@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": { "item": "minecraft:glass" }
+  },
+  "pattern": ["GGG", "GGG", "GGG"],
+  "result": { "id": "prismatic_update:compressed_glass" }
+}
