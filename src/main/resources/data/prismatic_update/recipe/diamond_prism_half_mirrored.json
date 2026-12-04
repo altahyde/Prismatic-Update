@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGD",
+    "GDD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "prismatic_update:compressed_glass"
+    }
+  },
+  "result": {
+    "id": "prismatic_update:diamond_prism_half"
+  }
+}
