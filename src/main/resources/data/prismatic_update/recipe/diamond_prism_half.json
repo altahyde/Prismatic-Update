@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "prismatic_update:diamond_prism" }
+  ],
+  "result": {
+    "id": "prismatic_update:diamond_prism_half",
+    "count": 2
+  }
+}

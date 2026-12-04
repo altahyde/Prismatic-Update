@@ -3,10 +3,16 @@
   "category": "misc",
   "key": {
     "G": { "item": "minecraft:glass" },
-    "D": { "item": "minecraft:diamond" },
+    "P": { "item": "prismatic_update:diamond_prism" },
     "L": { "item": "minecraft:daylight_detector" },
     "S": { "item": "prismatic_update:estoporanio_block" }
   },
-  "pattern": ["GGG", "DLD", "SSS"],
-  "result": { "id": "prismatic_update:prismatic_refractor" }
+  "pattern": [
+    "GGG",
+    "PLP",
+    "SSS"
+  ],
+  "result": {
+    "id": "prismatic_update:prismatic_refractor"
+  }
 }

@@ -160,6 +160,11 @@ public class ModItems {
                                                         .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
                                         3));
 
+        // Novos materiais
+public static final DeferredItem<Item> DIAMOND_PRISM = ITEMS.registerSimpleItem("diamond_prism");
+public static final DeferredItem<Item> DIAMOND_PRISM_HALF = ITEMS.registerSimpleItem("diamond_prism_half");
+public static final DeferredItem<Item> COMPRESSED_GLASS = ITEMS.registerSimpleItem("compressed_glass");
+
         public static void register(IEventBus eventBus) {
                 ITEMS.register(eventBus);
                 eventBus.addListener(ModItems::addToCreativeTabs);
@@ -178,6 +183,11 @@ public class ModItems {
             event.accept(SOLAR_CHIP_BASIC);
             event.accept(SOLAR_CHIP_ADVANCED);
             event.accept(SOLAR_CHIP_ULTIMATE);
+            event.accept(DIAMOND_PRISM);
+            event.accept(DIAMOND_PRISM_HALF);
+            event.accept(COMPRESSED_GLASS);
+            
+
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(PRISMATIC_ORE_ITEM);
