@@ -31,9 +31,6 @@ public class ModItems {
         public static final DeferredItem<Item> PRISMATIC_INGOT = ITEMS.registerSimpleItem("prismatic_ingot");
         public static final DeferredItem<Item> PRISMATIC_CORE = ITEMS.registerSimpleItem("prismatic_core");
         public static final DeferredItem<Item> PRISMATIC_CATALYST = ITEMS.registerSimpleItem("prismatic_catalyst");
-        public static final DeferredItem<Item> COMPRESSED_GLASS = ITEMS.registerSimpleItem("compressed_glass");
-        public static final DeferredItem<Item> DIAMOND_PRISM_HALF = ITEMS.registerSimpleItem("diamond_prism_half");
-        public static final DeferredItem<Item> DIAMOND_PRISM = ITEMS.registerSimpleItem("diamond_prism");
         public static final DeferredItem<Item> RAW_ESTOPORANIO = ITEMS.registerSimpleItem("raw_estoporanio");
         public static final DeferredItem<Item> ESTOPORANIO_INGOT = ITEMS.registerSimpleItem("estoporanio_ingot");
         public static final DeferredItem<Item> ESTOPORANIO_NUGGET = ITEMS.registerSimpleItem("estoporanio_nugget");
