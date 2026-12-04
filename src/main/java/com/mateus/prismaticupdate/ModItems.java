@@ -31,6 +31,9 @@ public class ModItems {
         public static final DeferredItem<Item> PRISMATIC_INGOT = ITEMS.registerSimpleItem("prismatic_ingot");
         public static final DeferredItem<Item> PRISMATIC_CORE = ITEMS.registerSimpleItem("prismatic_core");
         public static final DeferredItem<Item> PRISMATIC_CATALYST = ITEMS.registerSimpleItem("prismatic_catalyst");
+        public static final DeferredItem<Item> COMPRESSED_GLASS = ITEMS.registerSimpleItem("compressed_glass");
+        public static final DeferredItem<Item> DIAMOND_PRISM_HALF = ITEMS.registerSimpleItem("diamond_prism_half");
+        public static final DeferredItem<Item> DIAMOND_PRISM = ITEMS.registerSimpleItem("diamond_prism");
         public static final DeferredItem<Item> RAW_ESTOPORANIO = ITEMS.registerSimpleItem("raw_estoporanio");
         public static final DeferredItem<Item> ESTOPORANIO_INGOT = ITEMS.registerSimpleItem("estoporanio_ingot");
         public static final DeferredItem<Item> ESTOPORANIO_NUGGET = ITEMS.registerSimpleItem("estoporanio_nugget");
@@ -172,6 +175,9 @@ public class ModItems {
             event.accept(PRISMATIC_INGOT);
             event.accept(PRISMATIC_CORE);
             event.accept(PRISMATIC_CATALYST);
+            event.accept(COMPRESSED_GLASS);
+            event.accept(DIAMOND_PRISM_HALF);
+            event.accept(DIAMOND_PRISM);
             event.accept(RAW_ESTOPORANIO);
             event.accept(ESTOPORANIO_INGOT);
             event.accept(ESTOPORANIO_NUGGET);
