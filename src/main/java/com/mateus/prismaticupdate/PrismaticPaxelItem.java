@@ -31,19 +31,21 @@ import net.neoforged.neoforge.common.ItemAbility;
 
 public class PrismaticPaxelItem extends TieredItem {
 
+    private static final float MINING_SPEED = 24.0F;
+
     public PrismaticPaxelItem(Tier tier, Item.Properties properties) {
         super(tier, properties
                 .fireResistant()
                 .component(DataComponents.TOOL, createTool(tier))
-                .attributes(DiggerItem.createAttributes(tier, 6.0F, -2.8F)));
+                .attributes(DiggerItem.createAttributes(tier, 22.0F, -2.8F)));
     }
 
     private static Tool createTool(Tier tier) {
         return new Tool(List.of(
                 Tool.Rule.deniesDrops(tier.getIncorrectBlocksForDrops()),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, tier.getSpeed()),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, tier.getSpeed()),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, tier.getSpeed())),
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, MINING_SPEED),
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, MINING_SPEED),
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, MINING_SPEED)),
                 1.0F,
                 1);
     }
