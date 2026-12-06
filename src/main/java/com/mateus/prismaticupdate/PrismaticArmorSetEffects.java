@@ -22,6 +22,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public class PrismaticArmorSetEffects {
 
     private static final float MAX_REDUCED_DAMAGE = 6.0F;
+    private static final int NIGHT_VISION_DURATION_TICKS = 220;
+    private static final int NIGHT_VISION_REFRESH_THRESHOLD_TICKS = 200;
     private static final EquipmentSlot[] PRISMATIC_ARMOR_SLOTS = {
             EquipmentSlot.HEAD,
             EquipmentSlot.CHEST,
@@ -38,10 +40,15 @@ public class PrismaticArmorSetEffects {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         RECENT_DAMAGE.remove(player);
-        if (!player.level().isClientSide()
-                && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.PRISMATIC_HELMET.get())
-                && !player.hasEffect(MobEffects.NIGHT_VISION)) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 40, 0, true, false, false));
+        if (player.level().isClientSide()
+                || !player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.PRISMATIC_HELMET.get())) {
+            return;
+        }
+
+        MobEffectInstance nightVision = player.getEffect(MobEffects.NIGHT_VISION);
+        if (nightVision == null || nightVision.getDuration() <= NIGHT_VISION_REFRESH_THRESHOLD_TICKS) {
+            player.addEffect(new MobEffectInstance(
+                    MobEffects.NIGHT_VISION, NIGHT_VISION_DURATION_TICKS, 0, true, false, false));
         }
     }
 

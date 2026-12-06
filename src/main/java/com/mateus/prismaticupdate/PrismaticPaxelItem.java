@@ -37,7 +37,7 @@ public class PrismaticPaxelItem extends TieredItem {
         super(tier, properties
                 .fireResistant()
                 .component(DataComponents.TOOL, createTool(tier))
-                .attributes(DiggerItem.createAttributes(tier, 22.0F, -2.8F)));
+                .attributes(DiggerItem.createAttributes(tier, 23.0F, -2.8F)));
     }
 
     private static Tool createTool(Tier tier) {
