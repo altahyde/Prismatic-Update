@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "prismatic_update:estoporanio_block" }
+  ],
+  "result": { "id": "prismatic_update:estoporanio_ingot", "count": 9 }
+}
