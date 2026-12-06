@@ -76,5 +76,12 @@ public class SolarChestplateItem extends ArmorItem {
                 getEnergy(stack) / 1000, getCapacity() / 1000).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("tooltip.prismatic_update.flight_time",
                 getMaxFlightSeconds()).withStyle(ChatFormatting.GRAY));
+        if (tier == 2) {
+            tooltip.add(Component.translatable("tooltip.prismatic_update.solar_advanced_bonus")
+                    .withStyle(ChatFormatting.GREEN));
+        } else if (tier == 3) {
+            tooltip.add(Component.translatable("tooltip.prismatic_update.solar_ultimate_bonus")
+                    .withStyle(ChatFormatting.GOLD));
+        }
     }
 }

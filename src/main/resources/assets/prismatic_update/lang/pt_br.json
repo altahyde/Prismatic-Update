@@ -41,6 +41,8 @@
   "item.prismatic_update.solar_chestplate_ultimate": "Peitoral Prismático Solar (Ultimate)",
   "tooltip.prismatic_update.energy": "Energia: %s / %s kFE",
   "tooltip.prismatic_update.flight_time": "Voo contínuo: %s s",
+  "tooltip.prismatic_update.solar_advanced_bonus": "Bônus: +50% de velocidade e +1 ponto de defesa.",
+  "tooltip.prismatic_update.solar_ultimate_bonus": "Bônus: +100% de velocidade, saturação infinita e +1 ponto de defesa em relação ao avançado.",
   "message.prismatic_update.flight_status": "Voo: %s s | Bateria: %s kFE",
   "message.prismatic_update.flight_ended": "Voo encerrado!",
   "block.prismatic_update.prismatic_refractor": "Refrator Prismático",

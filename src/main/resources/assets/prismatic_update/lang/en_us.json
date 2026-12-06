@@ -41,6 +41,8 @@
   "item.prismatic_update.solar_chestplate_ultimate": "Prismatic Solar Chestplate (Ultimate)",
   "tooltip.prismatic_update.energy": "Energy: %s / %s kFE",
   "tooltip.prismatic_update.flight_time": "Continuous flight: %s s",
+  "tooltip.prismatic_update.solar_advanced_bonus": "Bonus: +50% movement speed and +1 armor point.",
+  "tooltip.prismatic_update.solar_ultimate_bonus": "Bonus: +100% movement speed, infinite saturation, and +1 armor point over Advanced.",
   "message.prismatic_update.flight_status": "Flight: %s s | Battery: %s kFE",
   "message.prismatic_update.flight_ended": "Flight ended!",
   "block.prismatic_update.prismatic_refractor": "Prismatic Refractor",
