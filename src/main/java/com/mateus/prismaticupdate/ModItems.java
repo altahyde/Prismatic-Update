@@ -126,48 +126,47 @@ public class ModItems {
                                 .component(DataComponents.UNBREAKABLE, new Unbreakable(true));
         }
 
-        // Armadura (durabilidade = fator 45 vezes o valor base de cada peça)
+        private static Item.Properties prismaticArmorProperties() {
+                return new Item.Properties()
+                                .fireResistant()
+                                .component(DataComponents.UNBREAKABLE, new Unbreakable(true));
+        }
+
+        // Armadura prismática inquebrável
         public static final DeferredItem<ArmorItem> PRISMATIC_HELMET = ITEMS.register("prismatic_helmet",
                         () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.HELMET,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.HELMET.getDurability(45))));
+                                        prismaticArmorProperties()));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_CHESTPLATE = ITEMS.register("prismatic_chestplate",
                         () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.CHESTPLATE,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
+                                        prismaticArmorProperties()));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_LEGGINGS = ITEMS.register("prismatic_leggings",
                         () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.LEGGINGS,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.LEGGINGS.getDurability(45))));
+                                        prismaticArmorProperties()));
 
         public static final DeferredItem<ArmorItem> PRISMATIC_BOOTS = ITEMS.register("prismatic_boots",
                         () -> new PrismaticArmorItem(ModArmorMaterials.PRISMATIC, ArmorItem.Type.BOOTS,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.BOOTS.getDurability(45))));
+                                        prismaticArmorProperties()));
 
         // Peitorais solares (o último número é o nível: 1 básico, 2 avançado, 3
         // ultimate)
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_BASIC = ITEMS.register(
                         "solar_chestplate_basic",
                         () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_BASIC,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
+                                        prismaticArmorProperties(),
                                         1));
 
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ADVANCED = ITEMS.register(
                         "solar_chestplate_advanced",
                         () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_ADVANCED,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
+                                        prismaticArmorProperties(),
                                         2));
 
         public static final DeferredItem<SolarChestplateItem> SOLAR_CHESTPLATE_ULTIMATE = ITEMS.register(
                         "solar_chestplate_ultimate",
                         () -> new SolarChestplateItem(ModArmorMaterials.PRISMATIC_SOLAR_ULTIMATE,
-                                        new Item.Properties().fireResistant()
-                                                        .durability(ArmorItem.Type.CHESTPLATE.getDurability(45)),
+                                        prismaticArmorProperties(),
                                         3));
 
         public static void register(IEventBus eventBus) {

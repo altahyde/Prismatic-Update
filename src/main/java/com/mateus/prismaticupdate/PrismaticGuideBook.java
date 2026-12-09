@@ -1,25 +1,40 @@
 package com.mateus.prismaticupdate;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.List;
+import java.util.UUID;
+import java.util.HashSet;
+import java.util.Set;
 
 @EventBusSubscriber(modid = PrismaticUpdate.MODID)
 public class PrismaticGuideBook {
 
-    private static final String RECEIVED_GUIDE_KEY = "PrismaticUpdateGuideReceived";
+    private static final String RECEIVED_GUIDE_DATA_NAME = "prismatic_update_guide";
 
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)
-                || player.getPersistentData().getBoolean(RECEIVED_GUIDE_KEY)) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        GuideBookData data = player.serverLevel().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(GuideBookData::new, GuideBookData::load),
+                RECEIVED_GUIDE_DATA_NAME);
+
+        if (data.hasReceivedGuide(player.getUUID())) {
             return;
         }
 
@@ -27,7 +42,42 @@ public class PrismaticGuideBook {
         if (!player.getInventory().add(guide)) {
             player.drop(guide, false);
         }
-        player.getPersistentData().putBoolean(RECEIVED_GUIDE_KEY, true);
+        data.markGuideReceived(player.getUUID());
+    }
+
+    private static final class GuideBookData extends SavedData {
+        private final Set<UUID> receivedPlayers = new HashSet<>();
+
+        boolean hasReceivedGuide(UUID uuid) {
+            return receivedPlayers.contains(uuid);
+        }
+
+        void markGuideReceived(UUID uuid) {
+            receivedPlayers.add(uuid);
+            setDirty();
+        }
+
+        static GuideBookData load(CompoundTag tag, HolderLookup.Provider registries) {
+            GuideBookData data = new GuideBookData();
+            ListTag players = tag.getList("ReceivedPlayers", StringTag.TAG_STRING);
+            for (int i = 0; i < players.size(); i++) {
+                try {
+                    data.receivedPlayers.add(UUID.fromString(players.getString(i)));
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            return data;
+        }
+
+        @Override
+        public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+            ListTag players = new ListTag();
+            for (UUID uuid : receivedPlayers) {
+                players.add(StringTag.valueOf(uuid.toString()));
+            }
+            tag.put("ReceivedPlayers", players);
+            return tag;
+        }
     }
 
     public static WrittenBookContent createContent() {
