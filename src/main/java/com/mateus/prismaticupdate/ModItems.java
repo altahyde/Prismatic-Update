@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.component.Unbreakable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -97,27 +98,33 @@ public class ModItems {
 
         // Ferramentas (resistentes a fogo, como a netherite)
         public static final DeferredItem<SwordItem> PRISMATIC_SWORD = ITEMS.register("prismatic_sword",
-                        () -> new SwordItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                        () -> new SwordItem(ModTiers.PRISMATIC, prismaticToolProperties()
                                         .attributes(SwordItem.createAttributes(ModTiers.PRISMATIC, 19.0F, -2.4F))));
 
         public static final DeferredItem<PickaxeItem> PRISMATIC_PICKAXE = ITEMS.register("prismatic_pickaxe",
-                        () -> new PickaxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                        () -> new PickaxeItem(ModTiers.PRISMATIC, prismaticToolProperties()
                                         .attributes(PickaxeItem.createAttributes(ModTiers.PRISMATIC, 15.0F, -2.8F))));
 
         public static final DeferredItem<AxeItem> PRISMATIC_AXE = ITEMS.register("prismatic_axe",
-                        () -> new AxeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                        () -> new AxeItem(ModTiers.PRISMATIC, prismaticToolProperties()
                                         .attributes(AxeItem.createAttributes(ModTiers.PRISMATIC, 21.0F, -3.0F))));
 
         public static final DeferredItem<ShovelItem> PRISMATIC_SHOVEL = ITEMS.register("prismatic_shovel",
-                        () -> new ShovelItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                        () -> new ShovelItem(ModTiers.PRISMATIC, prismaticToolProperties()
                                         .attributes(ShovelItem.createAttributes(ModTiers.PRISMATIC, 13.0F, -3.0F))));
 
         public static final DeferredItem<HoeItem> PRISMATIC_HOE = ITEMS.register("prismatic_hoe",
-                        () -> new HoeItem(ModTiers.PRISMATIC, new Item.Properties().fireResistant()
+                        () -> new HoeItem(ModTiers.PRISMATIC, prismaticToolProperties()
                                         .attributes(HoeItem.createAttributes(ModTiers.PRISMATIC, 11.0F, 0.0F))));
 
         public static final DeferredItem<PrismaticPaxelItem> PRISMATIC_PAXEL = ITEMS.register("prismatic_paxel",
-                        () -> new PrismaticPaxelItem(ModTiers.PRISMATIC, new Item.Properties()));
+                        () -> new PrismaticPaxelItem(ModTiers.PRISMATIC, prismaticToolProperties()));
+
+        private static Item.Properties prismaticToolProperties() {
+                return new Item.Properties()
+                                .fireResistant()
+                                .component(DataComponents.UNBREAKABLE, new Unbreakable(true));
+        }
 
         // Armadura (durabilidade = fator 45 vezes o valor base de cada peça)
         public static final DeferredItem<ArmorItem> PRISMATIC_HELMET = ITEMS.register("prismatic_helmet",

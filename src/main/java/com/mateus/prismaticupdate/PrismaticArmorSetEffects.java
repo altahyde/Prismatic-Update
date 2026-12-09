@@ -22,8 +22,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public class PrismaticArmorSetEffects {
 
     private static final float MAX_REDUCED_DAMAGE = 6.0F;
-    private static final int NIGHT_VISION_DURATION_TICKS = 220;
-    private static final int NIGHT_VISION_REFRESH_THRESHOLD_TICKS = 200;
+    private static final int NIGHT_VISION_DURATION_TICKS = 240;
+    private static final int NIGHT_VISION_REFRESH_THRESHOLD_TICKS = 220;
     private static final EquipmentSlot[] PRISMATIC_ARMOR_SLOTS = {
             EquipmentSlot.HEAD,
             EquipmentSlot.CHEST,
