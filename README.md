@@ -2,8 +2,10 @@
 
 **Prismatic Update** é um mod de exploração e equipamentos para Minecraft Java Edition 1.21.1. Ele adiciona materiais prismáticos e de estoporânio, um refrator movido pela luz solar, armaduras, armas, voo por bateria, criaturas e eventos especiais.
 
-Versão atual do projeto: **1.0.0**  
-Mod loader: **NeoForge 21.1.267**  
+Versão atual do projeto: **1.0.0**
+
+Mod loader: **NeoForge 21.1.267**
+
 Estado: **em desenvolvimento**
 
 ## Conteúdo do mod
